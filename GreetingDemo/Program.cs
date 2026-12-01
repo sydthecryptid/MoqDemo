@@ -1,9 +1,4 @@
 ﻿using System;
 
-var service = new GreetingService(new SystemClock());
+var service = new GreetingService();
 Console.WriteLine(service.GetGreeting());
-
-class SystemClock : IClock
-{
-    public DateTime Now => DateTime.Now;
-}
