@@ -10,7 +10,12 @@ public class SystemClock : IClock
 
 public class GreetingService
 {
-    private readonly IClock clock = new SystemClock();   // builds its own dependency, refactor with dependency injection
+    private readonly IClock clock;
+
+    public GreetingService(IClock clock)
+    {
+        this.clock = clock;
+    }
 
     public string GetGreeting()
     {
