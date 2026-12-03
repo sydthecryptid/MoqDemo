@@ -1,10 +1,6 @@
-# Mocking and test doubles: 20-minute student lab
-
-The student starter is in the repository root. An instructor reference
-implementation is provided separately in `Solution/`.
+# Mocking and test doubles demo:
 
 ## What you are building
-
 `GreetingService` chooses a greeting from the hour provided by `IClock`:
 
 | Hour | Greeting |
@@ -13,10 +9,11 @@ implementation is provided separately in `Solution/`.
 | 12–17 | `Good afternoon!` |
 | 18–23 | `Good evening!` |
 
-The service must not read the computer's real clock during a unit test. The
-constructor accepts an `IClock`, so a test can pass in a **stub** that returns a
-known time. The existing test in `MyProject.Tests/UnitTest1.cs` is a worked
-example using Moq: `SetupGet` supplies the time and `VerifyGet` checks the
+The service relies on the computer's real clock. How can we create unit tests to test
+behavior independently of system time?
+The constructor for the greeting service accepts an `IClock`, so a test can pass in a **stub** that returns a known time. 
+`MyProject.Tests/UnitTest1.cs` provides a signature you can use to create a test with mocks.
+Following the slides, try Moq methods like `SetupGet` and `VerifyGet` to check the
 interaction.
 
 The application flow is:
@@ -33,7 +30,7 @@ and observes the result. In this example, `Program.cs` calls the service and
 prints its result; during the driver activity, you will make that call use a
 fixed clock so you can choose the scenario.
 
-## Start here
+## How to run the starter code
 
 From the repository folder, run:
 
@@ -42,17 +39,15 @@ dotnet run --project GreetingDemo
 dotnet test MyProject.Tests
 ```
 
-The console app should print one greeting based on the current time. The test
-command should pass the existing morning test. Open
-`GreetingDemo/GreetingService.cs`, `GreetingDemo/Program.cs`, and
-`MyProject.Tests/UnitTest1.cs` before starting.
+The console app should print one greeting based on the current time. 
 
-### 1. Read the example and identify the test double 
+### 1. Create the test double 
 
 In `UnitTest1.cs`
 
 - You have been given the unit test signature
-- Create a mock so that you can test what the program will show in the afternoon
+- Create a mock so that you can test what the program will show in the afternoon or
+any other custom time of day
 
 
 ### 2. Add a hand-written clock stub and boundary tests 
@@ -71,13 +66,8 @@ In `MyProject.Tests/UnitTest1.cs`:
    | 17:00 | `Good afternoon!` |
    | 18:00 | `Good evening!` |
 
-4. Run `dotnet test MyProject.Tests`. All four new cases and the original
-   example must pass.
-
-Use descriptive test names, such as
-`GetGreeting_Noon_ReturnsGoodAfternoon`. Do not change the greeting rules in
-`GreetingService` to make the tests pass. If a case fails, check the supplied
-hour and the service's boundary comparisons.
+4. Run `dotnet test MyProject.Tests`. Each case should have passing unit tests, so we know
+the program works as expected for any system time.
 
 ### 3. Use the app as a driver 
 
@@ -88,8 +78,8 @@ small fixed-time `IClock` implementation and set it to 18:00. Run:
 dotnet run --project GreetingDemo
 ```
 
-The driver should print `Good evening!`. Change the fixed time to 9:00 and run
-it again; it should print `Good morning!`. This shows the driver's role: it
+The driver should print `Good evening!`. Change the fixed time to 17:00 and run
+it again; it should print `Good afternoon!`. This shows the driver's role: it
 chooses the input, calls the service, and displays the output, while the
 substitute clock controls the service's dependency.
 
@@ -120,8 +110,8 @@ Choose one extension:
   parameterized NUnit test using `[TestCase]`. Keep all four input/expected
   pairs and confirm they still pass.
 - **Map the architecture:** Draw the driver, service under test, and clock
-  dependency. Label which component is replaced by the stub. In one or two
-  sentences, explain how this arrangement lets the service be tested before a
+  dependency. Label which component is replaced by the stub. Explain how this 
+  arrangement lets the service be tested before a
   real clock or UI exists.
 
 ## Done means
